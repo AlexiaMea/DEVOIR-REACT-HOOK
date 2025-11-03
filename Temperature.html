@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Températures</title>
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="bg-gray-900 text-white min-h-screen flex items-center justify-center">
+
+   
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      function TemperatureTable() {
+        const [data, setData] = useState([]);
+        const [loading, setLoading] = useState(true);
+
+        useEffect(() => {
+          const timer = setTimeout(() => {
+            const fakeData = [
+              { time: "08:00", temperature: 14 },
+              { time: "09:00", temperature: 16 },
+              { time: "10:00", temperature: 18 },
+              { time: "11:00", temperature: 20 },
+              { time: "12:00", temperature: 21 },
+              { time: "13:00", temperature: 22 },
+              { time: "14:00", temperature: 23 },
+            ];
+            setData(fakeData);
+            setLoading(false);
+          }, 1000);
+          return () => clearTimeout(timer);
+        }, []);
+
+        if (loading) {
+          return <div className="text-gray-300 text-lg font-medium">Chargement...</div>;
+        }
+
+        return (
+          <div className="max-w-md mx-auto mt-8 bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+            <table className="min-w-full text-left text-gray-200">
+              <thead className="bg-gray-700 uppercase text-sm">
+                <tr>
+                  <th className="px-4 py-2">Heure</th>
+                  <th className="px-4 py-2">Température (°C)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((entry, index) => (
+                  <tr
+                    key={index}
+                    className={`${
+                      index % 2 === 0 ? "bg-gray-800" : "bg-gray-700"
+                    } hover:bg-gray-600 transition-colors`}
+                  >
+                    <td className="px-4 py-2">{entry.time}</td>
+                    <td className="px-4 py-2">{entry.temperature}°C</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      }
+
+     
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<TemperatureTable />);
+    </script>
+  </body>
+</html>
